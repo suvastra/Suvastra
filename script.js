@@ -68,43 +68,73 @@
   }
 
   function change(idx, d) {
+    if (d > 0 && cart[idx].stock && cart[idx].qty >= cart[idx].stock) { toast("Only " + cart[idx].stock + " available"); return; }
     cart[idx].qty += d;
     if (cart[idx].qty < 1) cart.splice(idx, 1);
     save(); render();
   }
 
-  function add(name, price) {
+  var toastTimer;
+  function toast(text) {
+    var t = $("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  // stock = how many you have (0 or missing means no limit)
+  function add(name, price, stock) {
     var found = cart.filter(function (i) { return i.name === name; })[0];
-    if (found) found.qty += 1; else cart.push({ name: name, price: price, qty: 1 });
+    if (found) {
+      if (found.stock && found.qty >= found.stock) { toast("Only " + found.stock + " available"); return false; }
+      found.qty += 1;
+    } else {
+      cart.push({ name: name, price: price, qty: 1, stock: stock || 0 });
+    }
     save(); render();
+    return true;
   }
 
   document.querySelectorAll("[data-add]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      add(btn.dataset.name, Number(btn.dataset.price));
-      var original = btn.textContent;
-      btn.textContent = "Added ✓";
-      setTimeout(function () { btn.textContent = original; }, 1200);
+      var ok = add(btn.dataset.name, Number(btn.dataset.price), Number(btn.dataset.stock) || 0);
+      if (btn.hasAttribute("data-buy")) { if (ok || cart.length) location.hash = "cart"; return; }
+      if (ok) toast("Added to your cart");
     });
+  });
+
+  $("clear-cart").addEventListener("click", function () {
+    cart = []; save(); render();
+    $("send-status").hidden = true;
   });
 
   $("send-order").addEventListener("click", function () {
     var form = $("order-form");
-    if (!form.reportValidity()) return;
     if (!cart.length) return;
+    if (!form.reportValidity()) return;
 
-    var lines = ["Hi Suvastra, I've placed an order and paid by UPI.", "", "*Order*"];
+    var ref = "SV-" + Date.now().toString(36).slice(-5).toUpperCase();
+    var utr = $("c-utr").value.trim();
+
+    var lines = ["Hi Suvastra, I've placed an order and paid by UPI.", "", "*Order " + ref + "*"];
     cart.forEach(function (i) {
       lines.push("• " + i.name + " × " + i.qty + " = ₹" + money(i.price * i.qty));
     });
-    lines.push("", "*Total paid: ₹" + money(total()) + "*", "Paid to: " + UPI_ID, "",
+    lines.push("", "*Total paid: ₹" + money(total()) + "*", "Paid to: " + UPI_ID);
+    if (utr) lines.push("UPI transaction ID: " + utr);
+    lines.push("",
       "*Delivery details*",
       "Name: " + $("c-name").value.trim(),
       "Phone: " + $("c-phone").value.trim(),
       "Address: " + $("c-address").value.trim(), "",
       "I'm attaching my payment screenshot. Please confirm my order.");
 
-    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+
+    var s = $("send-status");
+    s.textContent = "Order " + ref + ": WhatsApp should have opened with your order. Attach your payment screenshot and press send. If it did not open, tap the button again.";
+    s.hidden = false;
   });
 
   // Photo galleries: any <div class="gallery" data-images="a.jpg,b.jpg" data-alt="...">
@@ -190,6 +220,47 @@
       }
       show(0);
     }
+  });
+
+    // ---- Range filter ----
+  var chips = document.querySelectorAll("[data-filter]");
+  var productCards = document.querySelectorAll(".product");
+
+  function countIn(key) {
+    var n = 0;
+    productCards.forEach(function (p) { if (key === "all" || p.dataset.range === key) n++; });
+    return n;
+  }
+
+  chips.forEach(function (c) {
+    c.textContent = c.dataset.label + " (" + countIn(c.dataset.filter) + ")";
+    c.addEventListener("click", function () { setRange(c.dataset.filter); });
+  });
+
+  function setRange(key) {
+    var label = "this range";
+    chips.forEach(function (c) {
+      var on = c.dataset.filter === key;
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) label = c.dataset.label;
+    });
+    var shown = 0;
+    productCards.forEach(function (p) {
+      var ok = key === "all" || p.dataset.range === key;
+      p.hidden = !ok;
+      if (ok) shown++;
+    });
+    $("range-empty").hidden = shown > 0;
+    if (shown === 0) {
+      $("range-empty-name").textContent = label;
+      $("range-empty-link").href = "https://wa.me/" + WHATSAPP + "?text=" +
+        encodeURIComponent("Hi Suvastra, please share your " + label + " sarees.");
+    }
+  }
+
+  // Cards in "Our range" jump to the shop with that range selected
+  document.querySelectorAll("[data-range-link]").forEach(function (a) {
+    a.addEventListener("click", function () { setRange(a.dataset.rangeLink); });
   });
 
   render();
