@@ -19,7 +19,7 @@
       <nav class="nav" aria-label="Main">
         <a class="logo" href="#top"><img src="images/logo.png" alt="" width="40" height="40"><span>Suvastra</span></a>
         <ul>
-          <li><a href="#featured">Featured</a></li>
+          <li><a href="#shop">Shop</a></li>
           <li><a href="#range">Range</a></li>
           <li><a href="#order">How to order</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -39,25 +39,143 @@
 
     <main>
 
-    <section id="featured">
-      <div class="wrap feature">
-        <div class="gallery" data-images="images/kol02-1.jpg,images/kol02-2.jpg" data-alt="Purple Bengal handloom mul cotton saree KOL02">
-          <div class="drape" style="--c1:#e6dcef; --c2:#5b2a86" role="img" aria-label="Purple Bengal handloom mul cotton saree"></div>
+    <section id="shop">
+      <div class="wrap">
+        <h2>Shop</h2>
+        <p class="lead">Pick a range, choose your saree, add it to your cart, pay by UPI and confirm your order on WhatsApp.</p>
+
+        <div class="chips" role="group" aria-label="Filter sarees by range">
+          <button class="chip" type="button" data-filter="all" data-label="All sarees" aria-pressed="true">All sarees</button>
+          <button class="chip" type="button" data-filter="soft-south-silk" data-label="Soft south silk" aria-pressed="false">Soft south silk</button>
+          <button class="chip" type="button" data-filter="south-silk-cotton" data-label="South silk cottons" aria-pressed="false">South silk cottons</button>
+          <button class="chip" type="button" data-filter="prints" data-label="Bhagh, Bagru and Ujjain prints" aria-pressed="false">Bhagh, Bagru and Ujjain prints</button>
+          <button class="chip" type="button" data-filter="maheshwar" data-label="Maheshwar silk cottons" aria-pressed="false">Maheshwar silk cottons</button>
+          <button class="chip" type="button" data-filter="chanderi" data-label="Chanderi silk cottons" aria-pressed="false">Chanderi silk cottons</button>
+          <button class="chip" type="button" data-filter="bengal" data-label="Bengal cottons" aria-pressed="false">Bengal cottons</button>
         </div>
-        <div>
-          <h2>Bengal handloom mul cotton saree</h2>
-          <p class="price">₹2,550</p>
-          <ul>
-            <li>Origin: Bengal</li>
-            <li>Fabric: Pure mercerised mul cotton</li>
-            <li>Weave: Handloom</li>
-            <li>Colour: Purple</li>
-            <li>Saree length: 5.30 m</li>
-            <li>Blouse piece: 1.00 m</li>
-            <li>Code: KOL02</li>
-          </ul>
-          <a class="btn" href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20I%27d%20like%20to%20order%20the%20Bengal%20mul%20cotton%20saree%20KOL02%20(%E2%82%B92550)." target="_blank" rel="noopener">Order on WhatsApp</a>
-          <button class="btn btn-dark" type="button" data-add data-name="Bengal handloom mul cotton saree, purple (KOL02)" data-price="2550">Add to cart</button>
+
+        <div class="products">
+
+          <!-- PRODUCT: to add another saree, copy this whole <article> and change the details -->
+          <article class="product" data-range="bengal">
+            <div class="gallery" data-images="images/kol01-1.jpg" data-alt="Black Bengal handloom mul cotton saree KOL01">
+              <div class="drape" style="--c1:#dcdbe4; --c2:#1c1a38" role="img" aria-label="Black Bengal handloom mul cotton saree KOL01"></div>
+            </div>
+            <p class="range-tag">Bengal cottons</p>
+            <h3>Bengal handloom mul cotton saree</h3>
+            <p class="code">Black · Code KOL01</p>
+            <p class="price">₹2,550</p>
+            <ul>
+              <li>Origin: Bengal</li>
+              <li>Fabric: Pure mercerised mul cotton</li>
+              <li>Weave: Handloom</li>
+              <li>Saree length: 5.30 m, blouse piece: 1.00 m</li>
+            </ul>
+            <div class="actions">
+              <button class="btn" type="button" data-add data-buy data-name="Bengal handloom mul cotton saree, black (KOL01)" data-price="2550" data-stock="1">Buy now</button>
+              <button class="btn btn-dark" type="button" data-add data-name="Bengal handloom mul cotton saree, black (KOL01)" data-price="2550" data-stock="1">Add to cart</button>
+            </div>
+          </article>
+
+          <article class="product" data-range="bengal">
+            <div class="gallery" data-images="images/kol02-1.jpg,images/kol02-2.jpg" data-alt="Purple Bengal handloom mul cotton saree KOL02">
+              <div class="drape" style="--c1:#e6dcef; --c2:#5b2a86" role="img" aria-label="Purple Bengal handloom mul cotton saree KOL02"></div>
+            </div>
+            <p class="range-tag">Bengal cottons</p>
+            <h3>Bengal handloom mul cotton saree</h3>
+            <p class="code">Purple · Code KOL02</p>
+            <p class="price">₹2,550</p>
+            <ul>
+              <li>Origin: Bengal</li>
+              <li>Fabric: Pure mercerised mul cotton</li>
+              <li>Weave: Handloom</li>
+              <li>Saree length: 5.30 m, blouse piece: 1.00 m</li>
+            </ul>
+            <div class="actions">
+              <button class="btn" type="button" data-add data-buy data-name="Bengal handloom mul cotton saree, purple (KOL02)" data-price="2550" data-stock="1">Buy now</button>
+              <button class="btn btn-dark" type="button" data-add data-name="Bengal handloom mul cotton saree, purple (KOL02)" data-price="2550" data-stock="1">Add to cart</button>
+            </div>
+          </article>
+
+          <article class="product" data-range="bengal">
+            <div class="gallery" data-images="images/kol03-1.jpg" data-alt="White Bengal handloom mul cotton saree KOL03">
+              <div class="drape" style="--c1:#f2efe4; --c2:#8f98a3" role="img" aria-label="White Bengal handloom mul cotton saree KOL03"></div>
+            </div>
+            <p class="range-tag">Bengal cottons</p>
+            <h3>Bengal handloom mul cotton saree</h3>
+            <p class="code">White · Code KOL03</p>
+            <p class="price">₹2,550</p>
+            <ul>
+              <li>Origin: Bengal</li>
+              <li>Fabric: Pure mercerised mul cotton</li>
+              <li>Weave: Handloom</li>
+              <li>Saree length: 5.30 m, blouse piece: 1.00 m</li>
+            </ul>
+            <div class="actions">
+              <button class="btn" type="button" data-add data-buy data-name="Bengal handloom mul cotton saree, white (KOL03)" data-price="2550" data-stock="1">Buy now</button>
+              <button class="btn btn-dark" type="button" data-add data-name="Bengal handloom mul cotton saree, white (KOL03)" data-price="2550" data-stock="1">Add to cart</button>
+            </div>
+          </article>
+
+          <article class="product" data-range="bengal">
+            <div class="gallery" data-images="images/kol04-1.jpg" data-alt="Multi Bengal handloom mul cotton saree KOL04">
+              <div class="drape" style="--c1:#f6e3cf; --c2:#a31f2b" role="img" aria-label="Multi Bengal handloom mul cotton saree KOL04"></div>
+            </div>
+            <p class="range-tag">Bengal cottons</p>
+            <h3>Bengal handloom mul cotton saree</h3>
+            <p class="code">Multi · Code KOL04</p>
+            <p class="price">₹2,550</p>
+            <ul>
+              <li>Origin: Bengal</li>
+              <li>Fabric: Pure mercerised mul cotton</li>
+              <li>Weave: Handloom</li>
+              <li>Saree length: 5.30 m, blouse piece: 1.00 m</li>
+            </ul>
+            <div class="actions">
+              <button class="btn" type="button" data-add data-buy data-name="Bengal handloom mul cotton saree, multi (KOL04)" data-price="2550" data-stock="1">Buy now</button>
+              <button class="btn btn-dark" type="button" data-add data-name="Bengal handloom mul cotton saree, multi (KOL04)" data-price="2550" data-stock="1">Add to cart</button>
+            </div>
+          </article>
+
+          <!--
+            TEMPLATE A: saree WITH a price (customer can add it to the cart).
+            Copy it ABOVE this comment, remove the comment markers around your copy,
+            and change data-range to one of:
+            soft-south-silk, south-silk-cotton, kanchi-silk, kanchi-cotton,
+            prints, maheshwar, chanderi, bengal
+
+          <article class="product" data-range="kanchi-cotton">
+            <div class="gallery" data-images="images/CODE-1.jpg,images/CODE-2.jpg" data-alt="Describe the saree">
+              <div class="drape" role="img" aria-label="Describe the saree"></div>
+            </div>
+            <p class="range-tag">Kanchi cotton</p>
+            <h3>Saree name</h3>
+            <p class="code">Colour · Code CODE</p>
+            <p class="price">₹0,000</p>
+            <ul>
+              <li>Fabric: ...</li>
+              <li>Weave: ...</li>
+            </ul>
+            <div class="actions">
+              <button class="btn" type="button" data-add data-buy data-name="Saree name (CODE)" data-price="0000" data-stock="1">Buy now</button>
+              <button class="btn btn-dark" type="button" data-add data-name="Saree name (CODE)" data-price="0000" data-stock="1">Add to cart</button>
+            </div>
+          </article>
+
+            TEMPLATE B: saree WITHOUT a fixed price. Same as A, but use this
+            instead of the price line and the actions block:
+
+            <p class="price">Price on request</p>
+            <div class="actions">
+              <a class="btn" href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20I%27m%20interested%20in%20Saree%20name%20(CODE)." target="_blank" rel="noopener">Ask price on WhatsApp</a>
+            </div>
+          -->
+
+        </div>
+
+        <div id="range-empty" class="range-empty" hidden>
+          <p>No sarees listed in <strong id="range-empty-name"></strong> yet. New pieces arrive often.</p>
+          <a id="range-empty-link" class="btn" href="#" target="_blank" rel="noopener">Ask us on WhatsApp</a>
         </div>
       </div>
     </section>
@@ -65,58 +183,56 @@
     <section class="range" id="range">
       <div class="wrap">
         <h2>Our range</h2>
-        <p class="lead">Message us for current colours, prices and photos of any saree below.</p>
+        <p class="lead">Tap a range to see the sarees we have in it and order online.</p>
         <div class="grid">
+
+          <article class="item">
+            <div class="gallery" data-images="images/bengal-range.jpg" data-alt="Bengal cotton sarees"></div>
+            <h3>Bengal cottons</h3>
+            <p>Breathable cottons for warm days.</p>
+            <a href="#shop" data-range-link="bengal">View sarees →</a>
+          </article>
+
+          <article class="item">
+            <div class="gallery" data-images="images/kanchi-cotton.jpg" data-alt="Kanchi cotton sarees"></div>
+            <h3>Kanchi cottons</h3>
+            <p>Light, smooth and easy to drape.</p>
+            <a href="#shop" data-range-link="kanchi-cotton">View sarees →</a>
+          </article>
 
           <article class="item">
             <div class="drape" style="--c1:#f0d9d4; --c2:#a31f2b"></div>
             <h3>Soft south silk</h3>
             <p>Light, smooth and easy to drape.</p>
-            <a href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20please%20share%20soft%20south%20silk%20sarees." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a href="#shop" data-range-link="soft-south-silk">View sarees →</a>
           </article>
 
           <article class="item">
             <div class="drape" style="--c1:#e3ecd9; --c2:#0e4a47"></div>
             <h3>South silk cottons</h3>
             <p>Silk sheen with cotton comfort.</p>
-            <a href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20please%20share%20south%20silk%20cotton%20sarees." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a href="#shop" data-range-link="south-silk-cotton">View sarees →</a>
           </article>
-
-          <article class="item">
-            <div class="drape" style="--c1:#f4e2b8; --c2:#7a1620"></div>
-            <h3>Kanchi silks</h3>
-            <p>Rich weaves for weddings and festivals.</p>
-            <a href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20please%20share%20Kanchi%20silk%20sarees." target="_blank" rel="noopener">Ask on WhatsApp</a>
-          </article>
-
           <article class="item">
             <div class="drape" style="--c1:#e6dcef; --c2:#1c1a38"></div>
             <h3>Bhagh, Bagru and Ujjain prints</h3>
             <p>Block-printed cottons for everyday wear.</p>
-            <a href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20please%20share%20printed%20cotton%20sarees." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a href="#shop" data-range-link="prints">View sarees →</a>
           </article>
 
           <article class="item">
             <div class="drape" style="--c1:#f6dccb; --c2:#0e4a47"></div>
             <h3>Maheshwar silk cottons</h3>
             <p>Light weaves with fine zari borders.</p>
-            <a href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20please%20share%20Maheshwar%20silk%20cotton%20sarees." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a href="#shop" data-range-link="maheshwar">View sarees →</a>
           </article>
 
           <article class="item">
             <div class="drape" style="--c1:#dde7f3; --c2:#a31f2b"></div>
             <h3>Chanderi silk cottons</h3>
             <p>Sheer, soft and lightweight.</p>
-            <a href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20please%20share%20Chanderi%20silk%20cotton%20sarees." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a href="#shop" data-range-link="chanderi">View sarees →</a>
           </article>
-
-          <article class="item">
-            <div class="drape" style="--c1:#f2efe4; --c2:#a31f2b"></div>
-            <h3>Bengal cottons</h3>
-            <p>Breathable cottons for warm days.</p>
-            <a href="https://wa.me/918072878148?text=Hi%20Suvastra%2C%20please%20share%20Bengal%20cotton%20sarees." target="_blank" rel="noopener">Ask on WhatsApp</a>
-          </article>
-
         </div>
       </div>
     </section>
@@ -136,7 +252,7 @@
         <section class="checkout" id="cart">
       <div class="wrap">
         <h2>Your order</h2>
-        <p id="cart-empty">Your cart is empty. Add a saree above.</p>
+        <p id="cart-empty">Your cart is empty. <a href="#shop">Choose a saree</a> to begin.</p>
 
         <div id="cart-body" hidden>
           <ul id="cart-items" class="cart-items"></ul>
@@ -147,15 +263,17 @@
               <label for="c-name">Name</label>
               <input id="c-name" autocomplete="name" required>
               <label for="c-phone">Phone number</label>
-              <input id="c-phone" type="tel" autocomplete="tel" required>
+              <input id="c-phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10-digit mobile number" autocomplete="tel" required>
               <label for="c-address">Delivery address and pincode</label>
               <textarea id="c-address" rows="4" autocomplete="street-address" required></textarea>
+              <label for="c-utr">UPI transaction ID (optional)</label>
+              <input id="c-utr" inputmode="numeric" placeholder="12-digit number from your UPI app">
             </form>
 
             <div class="pay-box">
               <h3>Pay ₹<span id="pay-amount">0</span> by UPI</h3>
               <img class="qr" src="images/QR.png" alt="UPI QR code for Suvastra" width="240" height="240">
-              <p>UPI ID: <strong id="upi-id">paytm.s4mij9b@pty</strong></p>
+              <p>UPI ID: <strong>paytm.s4mij9b@pty</strong></p>
               <p class="pay-note">Scan with any UPI app and enter the amount above. On a phone you can tap the button instead.</p>
               <a id="upi-link" class="btn" href="#">Pay in UPI app</a>
             </div>
@@ -163,6 +281,8 @@
 
           <button id="send-order" class="btn btn-dark" type="button">I've paid, send my order on WhatsApp</button>
           <p class="pay-note">Attach your payment screenshot in the WhatsApp chat. We confirm once the payment reaches us.</p>
+          <p id="send-status" class="status" role="status" hidden></p>
+          <button id="clear-cart" class="link-btn" type="button">Clear cart</button>
         </div>
       </div>
     </section>
@@ -187,6 +307,8 @@
     <div class="border" aria-hidden="true"></div>
     <div class="wrap">© 2026 Suvastra. All rights reserved.</div>
   </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 
